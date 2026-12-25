@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MAISON ÉLÉA – Hair Beauty Studio (demo DYM Studio)</title>
+<title>MAISON ÉLÉA – Hair Beauty Studio (demo DYMSTUDIO)</title>
 <meta name="description" content="Demo di sito per salone di parrucchieri: taglio, colore, balayage e trattamenti. Dati dimostrativi.">
+<!-- Demo: non indicizzata dai motori di ricerca, ma raggiungibile con il link diretto -->
+<meta name="robots" content="noindex">
+<!-- Anteprima quando il link viene condiviso -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="DYMSTUDIO">
+<meta property="og:title" content="MAISON ÉLÉA – Concept dimostrativo di salone di bellezza">
+<meta property="og:description" content="Demo DYMSTUDIO: un sito per parrucchieri e saloni con listino chiaro e contatto su WhatsApp. Dati illustrativi, attività non reale.">
+<meta property="og:url" content="https://khadimmbay.github.io/maison-elea-demo/">
+<meta name="twitter:card" content="summary">
+<!-- Icona incorporata nella pagina (nessun file aggiuntivo) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23292622'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' fill='%23F2EDE5' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
@@ -29,12 +41,15 @@
   section { padding: 5rem 0; }
 
   /* Bottoni */
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.75rem; background: var(--dark); color: var(--cream); text-decoration: none; font-weight: 500; letter-spacing: .02em; border: 1px solid var(--dark); transition: background .25s, color .25s; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 3rem; padding: 0 1.75rem; background: var(--dark); color: var(--cream); text-decoration: none; font-weight: 500; letter-spacing: .02em; border: 1px solid var(--dark); transition: background .25s, color .25s; }
   .btn:hover { background: transparent; color: var(--dark); }
   .btn.light { background: var(--cream); color: var(--dark); border-color: var(--cream); }
   .btn.light:hover { background: transparent; color: var(--cream); }
   .btn.ghost { background: transparent; color: var(--cream); border-color: var(--taupe); }
   .btn.ghost:hover { background: var(--cream); color: var(--dark); }
+
+  /* Avviso demo */
+  .demo-banner { background: var(--brown); color: var(--cream); text-align: center; font-size: .85rem; line-height: 1.45; padding: .6rem 1.25rem; }
 
   /* Header */
   header { position: sticky; top: 0; z-index: 20; background: rgba(242,237,229,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sand); }
@@ -48,47 +63,54 @@
   .right { display: flex; gap: .6rem; align-items: center; }
   nav.open ul { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; background: var(--cream); padding: 1.25rem 1.5rem 1.75rem; gap: 1.1rem; border-bottom: 1px solid var(--sand); }
   @media (min-width: 900px) { nav ul { display: flex; } .menu-btn { display: none; } }
+  @media (max-width: 460px) { .bar .logo { font-size: 1.2rem; letter-spacing: .08em; } .bar .logo, .bar .btn { white-space: nowrap; } .bar .btn { padding: 0 .75rem; font-size: .875rem; } .right { gap: .5rem; } }
+  @media (max-width: 350px) { .bar .logo { font-size: 1.05rem; letter-spacing: .04em; } .bar .btn { padding: 0 .55rem; } }
 
   /* Hero */
   .hero { padding: 3rem 0 4.5rem; }
   .hero .wrap { display: grid; gap: 2.5rem; align-items: center; }
   .hero h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(3.6rem, 15vw, 8.2rem); line-height: .92; letter-spacing: -.01em; color: var(--dark); margin: 0 0 1.5rem; }
   .hero p { font-size: 1.15rem; margin-bottom: 2rem; }
-  .arch { aspect-ratio: 3 / 4; max-height: 36rem; width: 100%; border-radius: 999px 999px 0 0; background: radial-gradient(ellipse at 30% 25%, #e6d9c7 0%, var(--sand) 45%, var(--taupe) 100%); display: flex; align-items: flex-end; padding: 1.5rem; color: var(--brown); font-size: .9rem; animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  .arch { aspect-ratio: 3 / 4; max-height: 36rem; width: 100%; border-radius: 999px 999px 0 0; background: var(--sand); position: relative; overflow: hidden; animation: rise 1.4s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
   @media (min-width: 900px) { .hero .wrap { grid-template-columns: 7fr 5fr; gap: 4rem; } .arch { justify-self: end; max-width: 26rem; } }
+
+  /* Fotografie: riempiono il riquadro senza deformarsi */
+  .ph { position: relative; overflow: hidden; background: var(--sand); }
+  .arch img, .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .arch img { object-position: 50% 0; }
 
   /* Il salone */
   .salone { border-top: 1px solid var(--sand); }
   .salone .wrap { display: grid; gap: 2.5rem; }
-  .ph { background: linear-gradient(160deg, var(--sand), #c9b79f); display: flex; align-items: flex-end; padding: 1rem; font-size: .85rem; color: var(--brown); min-height: 16rem; }
+  .salone .ph { aspect-ratio: 5 / 4; }
   .salone h2 { margin-bottom: 1.5rem; }
-  @media (min-width: 900px) { .salone .wrap { grid-template-columns: 6fr 5fr; gap: 5rem; align-items: center; } .salone .ph { min-height: 30rem; order: -1; } }
+  @media (min-width: 900px) { .salone .wrap { grid-template-columns: 6fr 5fr; gap: 5rem; align-items: center; } .salone .ph { order: -1; } }
 
   /* Servizi */
   .servizi { background: var(--sand); }
   .servizi .head { max-width: 38rem; margin-bottom: 2.5rem; }
+  .servizi .head h2 { margin-bottom: 1.5rem; }
   .list { border-top: 1px solid var(--taupe); max-width: 50rem; }
   .row { display: flex; align-items: baseline; gap: 1.25rem; padding: 1.35rem 0; border-bottom: 1px solid var(--taupe); }
   .row div { flex: 1; }
   .row h3 { font-size: 1.7rem; }
   .row p { margin: .2rem 0 0; font-size: .95rem; }
   .price { font-family: var(--serif); font-size: 1.7rem; color: var(--dark); white-space: nowrap; }
+  .servizi .ph { aspect-ratio: 4 / 5; max-width: 26rem; margin-top: 2.5rem; }
+  @media (min-width: 900px) { .servizi .cols { display: grid; grid-template-columns: 7fr 4fr; gap: 4rem; align-items: start; } .servizi .ph { margin-top: 0; } }
   .note { margin-top: 1.25rem; font-size: .9rem; }
 
   /* Gallery */
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin-top: 2.5rem; }
-  .grid .ph { min-height: 0; aspect-ratio: 4 / 5; }
+  .grid .ph { aspect-ratio: 4 / 5; }
   .grid .wide { grid-column: span 2; aspect-ratio: 16 / 9; }
-  .g1 { background: linear-gradient(150deg, #e1d4c1, var(--sand)); } .g2 { background: linear-gradient(200deg, var(--taupe), #8d765f); color: var(--cream); }
-  .g3 { background: linear-gradient(120deg, var(--sand), #bfa98f); } .g4 { background: linear-gradient(170deg, #e8dccb, #cdbba2); }
-  .g5 { background: linear-gradient(210deg, #b79f85, var(--taupe)); color: var(--cream); } .g6 { background: linear-gradient(135deg, #dccdb9, var(--sand)); }
-  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); gap: .9rem; } .grid .wide { grid-column: span 2; aspect-ratio: auto; } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); gap: .9rem; } .grid .wide { grid-column: span 2; aspect-ratio: auto; } .grid .g6 { grid-column: 1 / -1; aspect-ratio: 21 / 9; } }
 
   /* Team */
   .team { border-top: 1px solid var(--sand); }
   .people { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
-  .person .ph { aspect-ratio: 3 / 4; min-height: 0; border-radius: 999px 999px 0 0; margin-bottom: 1.25rem; background: linear-gradient(170deg, #e4d7c4, var(--sand)); }
+  .person .ph { aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; margin-bottom: 1.25rem; }
   .person h3 { font-size: 1.7rem; margin-bottom: .3rem; }
   @media (min-width: 700px) { .people { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 
@@ -114,6 +136,7 @@
 </style>
 </head>
 <body>
+<div class="demo-banner" id="top" role="note">Concept dimostrativo DYMSTUDIO: salone, prezzi e contatti non sono reali. I pulsanti di prenotazione aprono una chat WhatsApp con DYMSTUDIO.</div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top">MAISON ÉLÉA</a>
@@ -127,21 +150,21 @@
       </ul>
     </nav>
     <div class="right">
-      <a class="btn" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota ora</a>
+      <a class="btn" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20MAISON%20%C3%89L%C3%89A%2C%20il%20vostro%20concept%20dimostrativo%2C%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener">Prenota ora</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu">☰</button>
     </div>
   </div>
 </header>
 
-<main id="top">
+<main>
   <section class="hero">
     <div class="wrap">
       <div>
         <h1>Beauty is an art.</h1>
         <p>La bellezza dei tuoi capelli, valorizzata con cura, stile e attenzione ai dettagli.</p>
-        <a class="btn" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota il tuo appuntamento</a>
+        <a class="btn" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20MAISON%20%C3%89L%C3%89A%2C%20il%20vostro%20concept%20dimostrativo%2C%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener">Prenota il tuo appuntamento</a>
       </div>
-      <div class="arch" role="img" aria-label="Spazio per la fotografia principale del salone">Foto principale da inserire</div>
+      <div class="arch"><img src="immagini/apertura.jpg" width="900" height="1200" fetchpriority="high" alt="Capelli mossi raccolti, visti di spalle"></div>
     </div>
   </section>
 
@@ -152,7 +175,7 @@
         <p>Maison Éléa è uno studio pensato per chi cerca un lavoro curato e un ambiente sereno. Ogni appuntamento parte da una consulenza: ascoltiamo cosa desideri e scegliamo insieme il taglio, il colore e i prodotti più adatti ai tuoi capelli.</p>
         <p>Nessuna fretta e nessun risultato standard: il tuo stile, rifinito nei dettagli.</p>
       </div>
-      <div class="ph" role="img" aria-label="Spazio per la fotografia degli ambienti">Foto degli ambienti da inserire</div>
+      <div class="ph"><img src="immagini/ambiente.jpg" width="1250" height="1000" srcset="immagini/ambiente-800.jpg 800w, immagini/ambiente.jpg 1250w" sizes="(min-width: 900px) 600px, 100vw" loading="lazy" alt="Sala color crema con specchi, applique e luce naturale"></div>
     </div>
   </section>
 
@@ -162,6 +185,8 @@
         <h2>Servizi e prezzi</h2>
         <p>Ogni servizio comprende consulenza e finitura. I prezzi variano in base alla lunghezza e alla densità dei capelli.</p>
       </div>
+      <div class="cols">
+      <div>
       <div class="list">
         <div class="row"><div><h3>Taglio donna</h3><p>Consulenza, shampoo, taglio e asciugatura</p></div><span class="price">€45</span></div>
         <div class="row"><div><h3>Piega</h3><p>Shampoo e messa in piega, anche per eventi</p></div><span class="price">€30</span></div>
@@ -170,7 +195,10 @@
         <div class="row"><div><h3>Trattamenti ristrutturanti</h3><p>Cura profonda per capelli sfibrati o trattati</p></div><span class="price">da €35</span></div>
         <div class="row"><div><h3>Acconciature per occasioni speciali</h3><p>Sposa, cerimonia e serate, su appuntamento</p></div><span class="price">da €70</span></div>
       </div>
-      <p class="note">Prezzi dimostrativi, da sostituire con il listino reale del salone.</p>
+      <p class="note">Prezzi dimostrativi, indicati solo come esempio.</p>
+      </div>
+      <div class="ph"><img src="immagini/spazzola.jpg" width="1000" height="1250" loading="lazy" alt="Spazzola in legno su una seduta color cuoio, in luce calda"></div>
+      </div>
     </div>
   </section>
 
@@ -178,24 +206,25 @@
     <div class="wrap">
       <h2>Gallery</h2>
       <div class="grid">
-        <div class="ph wide g1" role="img" aria-label="Spazio per una fotografia">Foto da inserire</div>
-        <div class="ph g2" role="img" aria-label="Spazio per una fotografia">Foto da inserire</div>
-        <div class="ph g3" role="img" aria-label="Spazio per una fotografia">Foto da inserire</div>
-        <div class="ph g4" role="img" aria-label="Spazio per una fotografia">Foto da inserire</div>
-        <div class="ph g5" role="img" aria-label="Spazio per una fotografia">Foto da inserire</div>
-        <div class="ph wide g6" role="img" aria-label="Spazio per una fotografia">Foto da inserire</div>
+        <div class="ph wide"><img src="immagini/capelli-ramati.jpg" width="1600" height="900" srcset="immagini/capelli-ramati-800.jpg 800w, immagini/capelli-ramati.jpg 1600w" sizes="(min-width: 900px) 760px, 100vw" loading="lazy" alt="Lunghezze ramate e mosse su un tessuto chiaro"></div>
+        <div class="ph"><img src="immagini/capelli-movimento.jpg" width="800" height="1000" loading="lazy" alt="Capelli castani in movimento"></div>
+        <div class="ph"><img src="immagini/onde-bionde.jpg" width="800" height="1000" loading="lazy" alt="Mano che sistema lunghe onde bionde"></div>
+        <div class="ph"><img src="immagini/onde-lunghe.jpg" width="800" height="1000" loading="lazy" alt="Onde bionde sulle spalle"></div>
+        <div class="ph"><img src="immagini/taglio.jpg" width="800" height="1000" loading="lazy" alt="Mani che tagliano ciocche bagnate con forbici e pettine"></div>
+        <div class="ph wide g6"><img src="immagini/siero.jpg" width="1600" height="900" srcset="immagini/siero-800.jpg 800w, immagini/siero.jpg 1600w" sizes="(min-width: 1200px) 1136px, 100vw" loading="lazy" alt="Flacone con contagocce su un vassoio dorato, fondo beige"></div>
       </div>
+      <p class="note">Immagini d’archivio a scopo dimostrativo: non mostrano lavori del salone.</p>
     </div>
   </section>
 
   <section class="team" id="team">
     <div class="wrap">
       <h2>Il team</h2>
-      <p style="margin-top:1rem">Segnaposto: nomi, foto e descrizioni reali vengono forniti dal salone.</p>
+      <p style="margin-top:1rem">Le fotografie illustrano i ruoli e non rappresentano persone reali dello staff.</p>
       <div class="people">
-        <div class="person"><div class="ph" role="img" aria-label="Spazio per la foto della professionista"></div><h3>Hair stylist</h3><p>Taglio e styling. Descrizione da inserire.</p></div>
-        <div class="person"><div class="ph" role="img" aria-label="Spazio per la foto della professionista"></div><h3>Colorista</h3><p>Colore e balayage. Descrizione da inserire.</p></div>
-        <div class="person"><div class="ph" role="img" aria-label="Spazio per la foto della professionista"></div><h3>Beauty advisor</h3><p>Trattamenti e consulenza. Descrizione da inserire.</p></div>
+        <div class="person"><div class="ph"><img src="immagini/team-hair-stylist.jpg" width="750" height="1000" loading="lazy" alt="Mano con forbici accanto a capelli lisci"></div><h3>Hair stylist</h3><p>Taglio e styling, dalla consulenza alla piega.</p></div>
+        <div class="person"><div class="ph"><img src="immagini/team-colorista.jpg" width="750" height="1000" loading="lazy" alt="Mani che stendono il colore con un pennello"></div><h3>Colorista</h3><p>Colore e balayage, con tonalità scelte insieme a te.</p></div>
+        <div class="person"><div class="ph"><img src="immagini/team-beauty-advisor.jpg" width="750" height="1000" loading="lazy" alt="Mani che aprono un flacone con contagocce"></div><h3>Beauty advisor</h3><p>Trattamenti e consigli per la cura dei capelli.</p></div>
       </div>
     </div>
   </section>
@@ -209,11 +238,11 @@
         <h3>Orari</h3>
         <p>Martedì – Sabato, 9:00 – 19:00<br>Domenica e lunedì chiuso</p>
         <h3>Instagram</h3>
-        <p><a href="https://www.instagram.com/" target="_blank" rel="noopener">@maisonelea.demo</a></p>
+        <p>@maisonelea.demo</p>
         <span class="tag">Indirizzo, orari e profilo sono dimostrativi</span>
       </div>
       <div class="acts">
-        <a class="btn light" href="https://wa.me/390000000000?text=Ciao%2C%20vorrei%20prenotare%20un%20appuntamento" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+        <a class="btn light" href="https://wa.me/393889533413?text=Ciao%20DYMSTUDIO%2C%20sto%20provando%20MAISON%20%C3%89L%C3%89A%2C%20il%20vostro%20concept%20dimostrativo%2C%20e%20vorrei%20informazioni%20sulla%20realizzazione%20di%20un%20sito%20web%20per%20la%20mia%20attivit%C3%A0" target="_blank" rel="noopener">Prenota su WhatsApp</a>
         <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Oderzo+TV" target="_blank" rel="noopener">Apri la mappa (posizione dimostrativa)</a>
       </div>
     </div>
@@ -226,17 +255,22 @@
     <ul aria-label="Navigazione">
       <li><a href="#salone">Il salone</a></li><li><a href="#servizi">Servizi</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#team">Team</a></li><li><a href="#contatti">Contatti</a></li>
     </ul>
-    <p>© 2026 Maison Éléa, demo realizzata da DYM Studio. Tutti i dati sono dimostrativi.</p>
+    <p>© 2026 Maison Éléa, demo realizzata da DYMSTUDIO. Tutti i dati sono dimostrativi. Le fotografie sono d’archivio e non mostrano un salone reale.</p>
   </div>
 </footer>
 
 <script>
   var btn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
-  btn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+  }
+  btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
   });
-  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
 </script>
 </body>
 </html>
